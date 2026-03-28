@@ -1,0 +1,92 @@
+# Default configuration for staff scheduling system
+defaults:
+  - _self_
+  - override /data: synthetic
+  - override /optimization: cvxpy
+  - override /evaluation: standard
+
+# Data configuration
+data:
+  synthetic:
+    n_employees: 10
+    n_shifts: 14
+    random_seed: 42
+  
+  real:
+    employees_file: "data/raw/employees.csv"
+    shifts_file: "data/raw/shifts.csv"
+
+# Optimization configuration
+optimization:
+  cvxpy:
+    solver: "ECOS"
+    max_iters: 10000
+    objective_type: "minimize_cost"
+    fairness_weight: 0.1
+    max_solve_time: 300
+  
+  pulp:
+    solver: "PULP_CBC_CMD"
+    objective_type: "minimize_cost"
+    fairness_weight: 0.1
+    max_solve_time: 300
+
+# Scheduling constraints
+constraints:
+  max_consecutive_hours: 8
+  min_rest_hours: 8
+  max_shifts_per_week: 5
+  service_level_target: 0.95
+  overtime_cost_multiplier: 1.5
+
+# Evaluation configuration
+evaluation:
+  standard:
+    metrics:
+      - business_kpis
+      - fairness_metrics
+      - optimization_metrics
+      - coverage_metrics
+      - cost_metrics
+      - constraint_metrics
+  
+  detailed:
+    metrics:
+      - business_kpis
+      - fairness_metrics
+      - optimization_metrics
+      - coverage_metrics
+      - cost_metrics
+      - constraint_metrics
+      - sensitivity_analysis
+      - scenario_testing
+
+# Visualization configuration
+visualization:
+  charts:
+    - schedule_gantt
+    - workload_distribution
+    - cost_breakdown
+    - fairness_metrics
+    - coverage_heatmap
+  
+  colors:
+    primary: "#1f77b4"
+    secondary: "#ff7f0e"
+    success: "#2ca02c"
+    warning: "#d62728"
+    info: "#9467bd"
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/scheduling.log"
+
+# Output configuration
+output:
+  results_dir: "assets/results"
+  plots_dir: "assets/plots"
+  reports_dir: "assets/reports"
+  schedule_format: "csv"
+  include_metadata: true
